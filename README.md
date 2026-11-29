@@ -6,7 +6,7 @@
 
 ## 1. Vision
 
-- **Problème métier.** *(à reprendre de votre TP1 si votre formulation diffère)* Sans planification, les livraisons d'olives des agriculteurs risquent de dépasser la capacité du moulin (20 000 kg par jour), et les livraisons très incomplètes ne sont pas sanctionnées.
+- **Problème métier.** * Sans planification, les livraisons d'olives des agriculteurs risquent de dépasser la capacité du moulin (20 000 kg par jour), et les livraisons très incomplètes ne sont pas sanctionnées.
 - **Parties prenantes.**
   - Agriculteurs inscrits, dont les adhérents (contrat pour la saison) : réserver un jour de livraison.
   - Agent de pesée : réserver pour un agriculteur au téléphone, enregistrer les pesées et les absences.

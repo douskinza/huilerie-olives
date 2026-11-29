@@ -99,7 +99,7 @@ TEST AUTOMATISÉ           tests/ — un test par exemple, au TP4
 
 | TP | Contenu | État |
 |----|---------|------|
-| TP1 | Cadrage, premières exigences | fait (voir votre fichier TP1) |
+| TP1 | Cadrage, premières exigences | fait (tp/TP1-cadrage.md) |
 | TP2 | Exigences v2, User Stories, backlog | fait |
 | TP3 | Modèles, contrat d'API, séquences | fait |
 | TP4 | Code et tests | à venir |

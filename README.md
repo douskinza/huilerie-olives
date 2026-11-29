@@ -1,6 +1,6 @@
 # Huilerie — Planification des livraisons d'olives
 
-**Équipe :** LIBIS 2 · G9 — [noms des membres]
+**Équipe :** LIBIS 2 · G9 — Aicha Kribi-Wajd Maatoug-Kenza Dous
 **Client :** le gérant de l'huilerie
 **Saison :** du lundi 16 novembre 2026 au samedi 30 janvier 2027
 

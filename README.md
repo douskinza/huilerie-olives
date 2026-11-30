@@ -6,7 +6,7 @@
 
 ## 1. Vision
 
-- **Problème métier.** * Sans planification, les livraisons d'olives des agriculteurs risquent de dépasser la capacité du moulin (20 000 kg par jour), et les livraisons très incomplètes ne sont pas sanctionnées.
+- **Problème métier.** Sans planification, les livraisons d'olives des agriculteurs risquent de dépasser la capacité du moulin (20 000 kg par jour), et les livraisons très incomplètes ne sont pas sanctionnées.
 - **Parties prenantes.**
   - Agriculteurs inscrits, dont les adhérents (contrat pour la saison) : réserver un jour de livraison.
   - Agent de pesée : réserver pour un agriculteur au téléphone, enregistrer les pesées et les absences.
@@ -64,17 +64,21 @@ Les fichiers `.drawio.png` se rouvrent dans draw.io (Fichier → Ouvrir). Les so
 ## 8. Structure du dossier
 
 ```
-huilerie-livraisons/
+huilerie-olives/
 ├── README.md
-└── docs/
-    ├── exigences.md              ← exigences v2, règles métier, hors périmètre, questions ouvertes
-    ├── backlog.md                ← 14 stories priorisées
-    ├── stories/                  ← une User Story par fichier (US-01 à US-14)
-    ├── adr/
-    │   └── ADR-001-architecture-en-couches.md
-    ├── modeles/                  ← cas d'utilisation, domaine, 3 séquences (.drawio.png)
-    └── api/
-        └── openapi.yaml          ← contrat d'API de US-01, US-02, US-07
+├── responses.md                  ← réponses du client (R1 à R14)
+├── docs/
+│   ├── exigences.md              ← exigences v2, règles métier, hors périmètre, questions ouvertes
+│   ├── backlog.md                ← 14 stories priorisées
+│   ├── stories/                  ← une User Story par fichier (US-01 à US-14)
+│   ├── adr/
+│   │   └── ADR-001-architecture-en-couches.md
+│   ├── modeles/                  ← cas d'utilisation, domaine, 3 séquences (.drawio.png)
+│   │   └── sources-drawio/       ← sources .drawio
+│   └── api/
+│       └── openapi.yaml          ← contrat d'API de US-01, US-02, US-07
+└── tp/
+    └── TP1-cadrage.md            ← cadrage du TP1
 ```
 
 ## 9. Traçabilité
@@ -99,7 +103,7 @@ TEST AUTOMATISÉ           tests/ — un test par exemple, au TP4
 
 | TP | Contenu | État |
 |----|---------|------|
-| TP1 | Cadrage, premières exigences | fait (tp/TP1-cadrage.md) |
+| TP1 | Cadrage, premières exigences | fait ([`tp/TP1-cadrage.md`](tp/TP1-cadrage.md)) |
 | TP2 | Exigences v2, User Stories, backlog | fait |
 | TP3 | Modèles, contrat d'API, séquences | fait |
 | TP4 | Code et tests | à venir |

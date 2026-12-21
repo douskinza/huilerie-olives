@@ -83,8 +83,22 @@ huilerie-livraisons/
 │   │   └── sequence-enregistrer-pesee.drawio.png        ← US-07 (POST)
 │   └── api/
 │       └── openapi.yaml                         ← contrat d'API de US-01, US-02, US-07
+├── app/                                         ← le code, en couches (ADR-001)
+│   ├── main.py                                  ← API : GET /jours/disponibles, POST /reservations
+│   ├── service.py                               ← Service : les règles métier (ordre du diagramme de séquence)
+│   ├── depot.py                                 ← Dépôt : lit et enregistre dans la base (SQLite)
+│   └── modeles.py                               ← les classes du modèle du domaine
+├── tests/                                       ← les tests automatisés (pytest)
+│   ├── conftest.py                              ← la situation de départ des exemples de US-02
+│   ├── test_us01.py                             ← US-01 : son critère d'acceptation
+│   ├── test_us02_exemples.py                    ← US-02 : un test par exemple (28)
+│   └── test_us02_criteres.py                    ← US-02 : un test par critère d'acceptation (10)
+├── .github/
+│   ├── workflows/tests.yml                      ← l'intégration continue : les tests à chaque envoi
+│   └── pull_request_template.md                 ← le modèle de pull request (Definition of Done)
 └── tp/                                          ← réponses aux questions des TP
-    └── TP1-cadrage.md
+    ├── TP1-reponses.md
+    └── TP2-reponses.md
 ```
 
 - `docs/` contient le projet ; `tp/` contient les réponses aux TP (pour le projet, seuls les livrables de `docs/` sont demandés au TP2 et au TP3).
@@ -107,11 +121,29 @@ SÉQUENCE                  le Service vérifie, le Dépôt enregistre
 TEST AUTOMATISÉ           tests/ — un test par exemple, au TP4
 ```
 
-## 10. Avancement
+## 10. Lancer le code et les tests
+
+```
+pip install -r requirements.txt
+pytest                              # lance les 68 tests
+uvicorn app.main:app --reload       # essayer l'API : ouvrir le port 8000, ajouter /docs à l'adresse
+```
+
+À chaque `git push`, GitHub lance `pytest` (`.github/workflows/tests.yml`) : coche verte ou croix rouge dans l'onglet **Actions** et sur la pull request.
+
+Le Service reçoit une horloge (`ServiceReservation(depot, horloge)`) : les règles « veille avant 12h00 », « 7 jours à l'avance » et « pénalité de 30 jours » dépendent de l'heure, et les tests fixent « maintenant » (lundi 7 décembre 2026, 10h00 par défaut).
+
+## 11. Avancement
 
 | TP | Contenu | État |
 |----|---------|------|
-| TP1 | Cadrage, premières exigences | fait ([`tp/TP1-cadrage.md`](tp/TP1-cadrage.md)) |
+| TP1 | Cadrage, premières exigences | fait ([`tp/TP1-reponses.md`](tp/TP1-reponses.md)) |
 | TP2 | Exigences v2, User Stories, backlog | fait |
 | TP3 | Modèles, contrat d'API, séquences | fait |
-| TP4 | Code et tests | à venir |
+| TP4 | Code et tests de la story principale US-02 | fait : 68 tests, GitHub Actions |
+
+| Story | État |
+|-------|------|
+| US-01 Voir les jours disponibles | Codée et testée (1 critère) |
+| US-02 Réserver un jour de livraison | Codée et testée : 28 exemples, 10 critères d'acceptation |
+| US-03 à US-14 | Pas codées (critères à écrire au raffinement) |

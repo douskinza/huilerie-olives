@@ -7,6 +7,8 @@ afin d'être sûr que le moulin pourra traiter ma récolte ce jour-là.
 
 **Contrat d'API :** `POST /reservations` (voir `docs/api/openapi.yaml`) · **Séquence :** `docs/modeles/sequence-reserver.drawio.png`
 
+**Tests :** `tests/test_us02_exemples.py` (un test par exemple, 28 lignes) · `tests/test_us02_criteres.py` (un test par critère, 10 critères)
+
 ## Exemples
 
 Situation : nous sommes le lundi 7 décembre 2026 à 10h00 (sauf indication contraire). Capacité normale : 20 000 kg par jour. Chaque demande est étudiée seule, à partir de cette situation.
@@ -56,16 +58,16 @@ Situation : nous sommes le lundi 7 décembre 2026 à 10h00 (sauf indication cont
 
 ## Critères d'acceptation
 
-- [ ] Étant donné qu'Amel est inscrite et n'a aucune réservation, quand elle réserve 3 000 kg pour le mercredi 9 décembre, alors la réservation est confirmée immédiatement et le jour compte 3 000 kg réservés de plus.
-- [ ] Étant donné que le jeudi 10 décembre a 18 000 kg réservés, quand Amel réserve 2 000 kg pour ce jour, alors la réservation est confirmée (total 20 000 kg).
-- [ ] Étant donné que le jeudi 10 décembre a 18 000 kg réservés, quand Amel réserve 2 001 kg pour ce jour, alors la réservation est refusée et un message indique que la capacité du jour est dépassée.
-- [ ] Étant donné que le vendredi 11 décembre a une capacité réduite à 12 000 kg avec 10 000 kg réservés, quand Amel réserve 2 500 kg pour ce jour, alors la réservation est refusée et un message indique que la capacité du jour est dépassée.
-- [ ] Étant donné que le mercredi 9 décembre est libre, quand Amel réserve 5 001 kg pour ce jour, alors la réservation est refusée et un message indique qu'une réservation fait entre 300 et 5 000 kg.
-- [ ] Étant donné que le mercredi 9 décembre est libre, quand Amel réserve 999 kg pour ce jour, alors la réservation est refusée et un message indique qu'en semaine une réservation fait au moins 1 000 kg (les petits lots sont acceptés le samedi).
-- [ ] Étant donné que nous sommes le lundi 7 décembre à 12h00, quand Amel réserve 2 000 kg pour le mardi 8 décembre, alors la réservation est refusée et un message indique que les réservations ferment la veille à 12h00.
-- [ ] Étant donné que nous sommes le lundi 7 décembre, quand Amel réserve 2 000 kg pour le mardi 15 décembre, alors la réservation est refusée et un message indique qu'on réserve au plus 7 jours à l'avance.
-- [ ] Étant donné que Brahim a déjà 2 réservations du lundi 7 au dimanche 13 décembre, quand il réserve 1 500 kg pour le jeudi 10 décembre, alors la réservation est refusée et un message indique que le maximum est de 2 livraisons par semaine.
-- [ ] Étant donné que Chérif a une pénalité jusqu'au 22 décembre, quand il réserve 1 500 kg pour le vendredi 11 décembre, alors la réservation est refusée et un message indique que sa pénalité limite ses réservations à 1 000 kg jusqu'au 22 décembre.
+- [x] Étant donné qu'Amel est inscrite et n'a aucune réservation, quand elle réserve 3 000 kg pour le mercredi 9 décembre, alors la réservation est confirmée immédiatement et le jour compte 3 000 kg réservés de plus.
+- [x] Étant donné que le jeudi 10 décembre a 18 000 kg réservés, quand Amel réserve 2 000 kg pour ce jour, alors la réservation est confirmée (total 20 000 kg).
+- [x] Étant donné que le jeudi 10 décembre a 18 000 kg réservés, quand Amel réserve 2 001 kg pour ce jour, alors la réservation est refusée et un message indique que la capacité du jour est dépassée.
+- [x] Étant donné que le vendredi 11 décembre a une capacité réduite à 12 000 kg avec 10 000 kg réservés, quand Amel réserve 2 500 kg pour ce jour, alors la réservation est refusée et un message indique que la capacité du jour est dépassée.
+- [x] Étant donné que le mercredi 9 décembre est libre, quand Amel réserve 5 001 kg pour ce jour, alors la réservation est refusée et un message indique qu'une réservation fait entre 300 et 5 000 kg.
+- [x] Étant donné que le mercredi 9 décembre est libre, quand Amel réserve 999 kg pour ce jour, alors la réservation est refusée et un message indique qu'en semaine une réservation fait au moins 1 000 kg (les petits lots sont acceptés le samedi).
+- [x] Étant donné que nous sommes le lundi 7 décembre à 12h00, quand Amel réserve 2 000 kg pour le mardi 8 décembre, alors la réservation est refusée et un message indique que les réservations ferment la veille à 12h00.
+- [x] Étant donné que nous sommes le lundi 7 décembre, quand Amel réserve 2 000 kg pour le mardi 15 décembre, alors la réservation est refusée et un message indique qu'on réserve au plus 7 jours à l'avance.
+- [x] Étant donné que Brahim a déjà 2 réservations du lundi 7 au dimanche 13 décembre, quand il réserve 1 500 kg pour le jeudi 10 décembre, alors la réservation est refusée et un message indique que le maximum est de 2 livraisons par semaine.
+- [x] Étant donné que Chérif a une pénalité jusqu'au 22 décembre, quand il réserve 1 500 kg pour le vendredi 11 décembre, alors la réservation est refusée et un message indique que sa pénalité limite ses réservations à 1 000 kg jusqu'au 22 décembre.
 
 ## Questions ouvertes
 
